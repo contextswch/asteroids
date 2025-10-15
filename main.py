@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+import sys
 
 
 def main():
@@ -28,6 +29,9 @@ def main():
                 return
         _ = screen.fill(color="black")
         _ = updatables.update(dt=dt)
+        for asteroid in asteroids:
+            if asteroid.check_collision(player):
+                sys.exit("Game Over!")
         for drawable in drawables:
             _ = drawable.draw(screen)
         pygame.display.flip()
